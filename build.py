@@ -10,7 +10,7 @@ srv = open('src/server.ts', encoding='utf-8').read()
 c = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;"
 assert srv.count(c) == 1
 J = 'https://cdn.jsdelivr.net'
-srv = srv.replace(c, f"default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' {J}; style-src 'unsafe-inline'; font-src {J}; connect-src {J}; img-src data: blob: {J};")
+srv = srv.replace(c, f"default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' {J}; style-src 'unsafe-inline'; font-src {J}; connect-src 'self' {J}; img-src data: blob: {J};")
 out = '// 픽셀아트 만들기! | 숫자 색칠 도안 (build.py가 만든 파일 - src/ 를 고친 뒤 다시 빌드)\nconst body = ' + json.dumps(page, ensure_ascii=False) + ';\n' + srv
 open('index.tsx', 'w', encoding='utf-8').write(out)
 n = len(out.encode())

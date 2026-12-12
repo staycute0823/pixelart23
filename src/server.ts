@@ -1,8 +1,30 @@
+/* 사진 → 캐릭터 그림 (Cloudflare Workers AI, FLUX.2 klein 9B). 무료 할당량을 지키려고 IP당·하루 전체 횟수를 제한한다. */
+const TOON_PROMPT='Redraw the child in image 0 as a cute, simple cartoon character for a kids coloring book. Head and shoulders, front view, centered. Keep the same hairstyle, hair color, skin tone, eye shape and clothing colors so the child can recognize themself. Big friendly eyes, small smile, rosy cheeks. Bold clean black outlines of even thickness, flat solid colors only, no shading, no gradients, no texture, no background (pure white).'
+const toonLog=new Map<string,number[]>()
+let toonDay='',toonTotal=0
+async function toon(req:Request){
+  const acc=process.env.CF_ACCOUNT_ID,tok=process.env.CF_API_TOKEN
+  if(!acc||!tok)return Response.json({error:'not-configured'},{status:503})
+  const day=new Date().toISOString().slice(0,10); if(day!==toonDay){toonDay=day;toonTotal=0;toonLog.clear()}
+  const ip=(req.headers.get('x-forwarded-for')||'').split(',')[0].trim()||'?',used=toonLog.get(ip)||[]
+  if(used.length>=5||toonTotal>=30)return Response.json({error:'limit'},{status:429})
+  const len=Number(req.headers.get('content-length')||0); if(len>400000)return Response.json({error:'too-big'},{status:413})
+  const img=await req.blob(); if(!img.size||img.size>400000)return Response.json({error:'bad-image'},{status:400})
+  used.push(Date.now());toonLog.set(ip,used);toonTotal++
+  const form=new FormData(); form.append('prompt',TOON_PROMPT); form.append('input_image_0',new Blob([await img.arrayBuffer()],{type:'image/jpeg'}),'face.jpg')
+  form.append('width','768'); form.append('height','768')
+  const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+acc+'/ai/run/@cf/black-forest-labs/flux-2-klein-9b',{method:'POST',headers:{Authorization:'Bearer '+tok},body:form})
+  const j:any=await r.json().catch(()=>null)
+  const out=j&&(j.result?.image||j.image)
+  if(!r.ok||!out)return Response.json({error:'ai-failed',status:r.status,detail:JSON.stringify(j?.errors||j)?.slice(0,300)},{status:502})
+  return Response.json({image:out})
+}
 Bun.serve({
   port: Number(process.env.PORT || 3000),
-  fetch(req) {
+  async fetch(req) {
     const path=new URL(req.url).pathname
     if(path==='/health'||path==='/api/health')return new Response('ok')
+    if(path==='/api/toon'&&req.method==='POST')return toon(req)
     if(path==='/banner/728'||path==='/banner/320'){
       const desktop=path==='/banner/728'
       const config={id:1065697,template:"carousel",trackingCode:"AF5395448",width:desktop?"728":"320",height:desktop?"90":"100",tsource:""}
