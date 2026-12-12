@@ -3,8 +3,9 @@
 @font-face{font-family:'Galmuri11';src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'YeogiOttaeJalnanGothic';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff') format('woff');font-weight:normal;font-display:swap}
 *{box-sizing:border-box}
-html{background:#e9e2ff}
-body{margin:0}
+html{background:linear-gradient(#64d7fe 50%,#c2f26a 50%);overscroll-behavior-y:none}
+body{margin:0;overscroll-behavior-y:none}
+@media(min-width:521px){html{background:#e9e2ff}}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 #sheets{display:none}
@@ -14,7 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-on{--ft:"YeogiOttaeJalnanGothic","Malgun Gothic",sans-serif;--fb:"Galmuri11","Malgun Gothic",sans-serif;--ink:#4a2545;--v:#a78bfa;--vd:#5b3bb5;--vl:#d9cdfa}
 body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;background:#c2f26a url("__PP_IMG_BASE__bg-day.webp") top center/100% auto no-repeat;color:var(--ink);font-family:var(--fb);letter-spacing:0;overflow-x:hidden}
 
-.pp-on:not([data-pp="5"]) .pp-card,.pp-on:not([data-pp="5"]) .pp-down{display:none}
+.pp-on:not([data-pp="5"]) .pp-card,.pp-on:not([data-pp="5"]) .pp-down,.pp-on:not([data-pp="5"]) .pp-adj{display:none}
 
 /* 로고 + 무료 티켓 */
 .pp-on header{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 12px 0 14px;position:relative;z-index:5}
@@ -79,22 +80,23 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 /* 완성 카드 */
 .pp-card{margin:-4px 8% 0;position:relative;z-index:1;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--vl),-4px 0 0 #a48cf0,4px 0 0 #a48cf0,0 -4px 0 #a48cf0,0 4px 0 #a48cf0}
 .pp-done{padding:15px}
-.pp-done canvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.pp-done canvas{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
 .pp-down{width:fit-content;margin:18px auto 16px;padding:5px 14px;background:rgba(255,255,255,.85);font:700 15px/1.4 var(--fb);color:#4b2e83;text-align:center;animation:pp-hop 1.2s ease-in-out infinite}
 .pp-down+.pp-card{margin-top:0}
 .pp-pv{margin:0;padding:15px;aspect-ratio:210/297;overflow:auto}
 .pp-pv canvas{display:block;width:100%;height:auto}
 .pp-pv.pp-zoomed canvas{width:230%}
-.pp-optrow{display:flex;justify-content:center;margin:20px 6% 0}
-.pp-wiz .pp-optrow .pp-c{font-size:16px}
+.pp-adj{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;margin:18px 5% 0;filter:drop-shadow(0 5px 0 rgba(75,46,131,.38))}
+.pp-wiz .pp-adj .pp-c{font-size:15px;padding:8px 10px 7px}
+.pp-q{grid-column:1/-1;margin:0;padding:8px 10px;background:#fff;font:700 17px/1.5 var(--fb);color:var(--ink);text-align:center;box-shadow:inset 0 0 0 3px var(--vl),-3px 0 0 #7b5bd6,3px 0 0 #7b5bd6,0 -3px 0 #7b5bd6,0 3px 0 #7b5bd6}
 .pp-zoom{position:absolute;right:16px;bottom:16px;width:48px;height:48px;padding:0;border:0;border-radius:0;background:#efe9ff;box-shadow:-3px 0 0 #a48cf0,3px 0 0 #a48cf0,0 -3px 0 #a48cf0,0 3px 0 #a48cf0;z-index:2}
 .pp-zoom img{width:36px;height:36px;display:block;margin:auto}
 
 /* 남길 곳 칠하기 */
 .pp-edit{display:inline-block;max-width:86%;background:#fff;padding:7px;line-height:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--vl),-4px 0 0 #a48cf0,4px 0 0 #a48cf0,0 -4px 0 #a48cf0,0 4px 0 #a48cf0}
-.pp-edit canvas{display:block;max-width:100%;max-height:56vh;height:auto;touch-action:none;cursor:crosshair}
+.pp-edit canvas{display:block;max-width:100%;max-height:430px;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .pp-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin:22px 5% 0}
-.pp-wiz .pp-tools .pp-snap{grid-column:1/-1;width:100%;font-size:18px;padding:11px 8px 12px;--f:#ffe9f4;--hi:#ffe9f4;--lo:#ffc9e2}
+
 .pp-wiz .pp-tools .pp-c{font-size:14px;padding:8px 2px 9px}
 .pp-brush{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;font:700 16px var(--fb);color:#5a3f7a}
 .pp-brush>span{background:rgba(255,255,255,.75);padding:2px 8px}
@@ -117,7 +119,7 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 }
 </style></head><body class="pp-on">
 <header><div class="brand"><img src="__PP_IMG_BASE__logo.webp" alt="픽셀아트 만들기!"></div><button type="button" class="pp-pill" aria-expanded="false"></button><p class="pp-info" hidden><b>· 그림은 내 기기 안에서만 바뀌어요.</b><b>· 같은 도안은 다시 뽑아도 무료예요.</b><b>· 10장 3,000원 이용권은 준비 중이에요.</b></p></header>
-<main class="pp-wiz"><div class="pp-scene"></div><div class="pp-talk"><span class="pp-name"><i></i>뭉치<i></i></span><div class="pp-box"><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-text" role="status"></span></div></div><div class="pp-card pp-done"><canvas id="pvDone" aria-label="다 칠한 완성 그림"></canvas></div><p class="pp-down">▼ 아래로 내리면 숫자 도안이 있어요 ▼</p><div class="pp-card"><div class="pp-pv"><canvas id="pv" aria-label="완성된 도안 미리보기"></canvas></div><button type="button" class="pp-zoom" aria-label="크게 보기"><img src="__PP_IMG_BASE__i-zoom.webp" alt=""></button></div><div class="pp-choices"></div><input type="file" id="pick" accept="image/*" hidden></main>
+<main class="pp-wiz"><div class="pp-scene"></div><div class="pp-talk"><span class="pp-name"><i></i>뭉치<i></i></span><div class="pp-box"><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-text" role="status"></span></div></div><div class="pp-card pp-done"><canvas id="pvDone" aria-label="다 칠한 완성 그림"></canvas></div><div class="pp-adj"></div><p class="pp-down">▼ 아래로 내리면 숫자 도안이 있어요 ▼</p><div class="pp-card"><div class="pp-pv"><canvas id="pv" aria-label="완성된 도안 미리보기"></canvas></div><button type="button" class="pp-zoom" aria-label="크게 보기"><img src="__PP_IMG_BASE__i-zoom.webp" alt=""></button></div><div class="pp-choices"></div><input type="file" id="pick" accept="image/*" hidden></main>
 <section class="partner" aria-label="쿠팡 파트너스 광고"><div id="adbox"></div><p>광고 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
 <p class="pp-copy">© 2026 픽셀아트 만들기</p>
 <div id="sheets"></div><div id="toast" hidden role="status"></div>
@@ -196,7 +198,7 @@ function packagePDF(images){
   var LV=['아주 쉬움','쉬움','보통','어려움'];
   var MP='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
   var PINK='#ff5984';
-  var p=null,file=null,cutFile=null,url=null,level=1,busy=false,seg=null,isPhoto=false,bump=0,ed=null,both=true,timer;
+  var p=null,file=null,cutFile=null,url=null,level=1,busy=false,seg=null,isPhoto=false,bump=0,ed=null,timer;
   function ic(n){return '<img src="'+IMG+'i-'+n+'.webp" alt="" draggable="false">';}
   function cat(n,card){return '<div class="pp-hold pp-hop"><img class="pp-m" src="'+IMG+'m-'+n+'.webp" alt="" draggable="false">'+(card?'<img class="pp-card" alt="고른 그림" src="'+card+'">':'')+'</div>';}
 
@@ -226,7 +228,7 @@ function packagePDF(images){
   function go(step,say,sad){
     wiz.dataset.step=step;document.body.dataset.pp=step;
     scene.replaceChildren();choices.replaceChildren();choices.className='pp-choices';
-    wiz.querySelectorAll('.pp-back,.pp-tools,.pp-prog,.pp-links,.pp-optrow').forEach(function(x){x.remove();});
+    wiz.querySelectorAll('.pp-back,.pp-tools,.pp-prog,.pp-links').forEach(function(x){x.remove();});
     if(step===1){
       scene.innerHTML=cat(sad?'sorry':'hello');
       text.textContent=say||'안녕! 나는 뭉치야.\n그림이나 사진을 골라 줘!\n숫자 색칠 도안으로 바꿔 줄게.';
@@ -240,23 +242,15 @@ function packagePDF(images){
     }
     if(step==='m'){
       var box=document.createElement('div');box.className='pp-edit';box.append(ed.view);scene.append(box);
-      text.textContent=say||'분홍색 부분만 남길게.\n대충 칠하고 \'외곽선 다듬기\'를\n누르면 깔끔해져!';
+      text.textContent=say||'분홍색 부분만 남길게.\n몸통은 지우고 얼굴만 남기면\n더 선명하고 예쁜 도안이 나와!';
       var tools=document.createElement('div');tools.className='pp-tools';
       var add=btn('','칠하기',function(){ed.tool='add';mark();},'pp-plain'),del=btn('','지우기',function(){ed.tool='del';mark();},'pp-plain');
       var dots=[10,18,28].map(function(px,i){var b=btn('','',function(){ed.size=i;mark();},'pp-plain pp-dot');b.innerHTML='<i style="width:'+px+'px;height:'+px+'px"></i>';b.setAttribute('aria-label',['가는 붓','보통 붓','굵은 붓'][i]);return b;});
       var wand=btn('','색 지우기',function(){ed.tool='wand';mark();},'pp-plain');
       var un=btn('','되돌리기',function(){if(ed.undo.length){ed.mx.putImageData(ed.undo.pop(),0,0);redraw();mark();}},'pp-plain');
       var mark=function(){add.setAttribute('aria-pressed',ed.tool==='add');del.setAttribute('aria-pressed',ed.tool==='del');wand.setAttribute('aria-pressed',ed.tool==='wand');dots.forEach(function(b,i){b.setAttribute('aria-pressed',ed.size===i);});un.disabled=!ed.undo.length;};
-      var sn=btn('','✨ 외곽선 다듬기',function(){
-        var w=ed.mask.width,h=ed.mask.height,id=ed.mx.getImageData(0,0,w,h),d=id.data,keep=new Uint8Array(w*h),i;
-        ed.undo.push(ed.mx.getImageData(0,0,w,h));if(ed.undo.length>8)ed.undo.shift();
-        for(i=0;i<keep.length;i++)keep[i]=d[i*4+3]>127?1:0;
-        keep=snap(keep,ed.px,w,h);
-        for(i=0;i<keep.length;i++){d[i*4]=255;d[i*4+1]=89;d[i*4+2]=132;d[i*4+3]=keep[i]?255:0;}
-        ed.mx.putImageData(id,0,0);redraw();mark();
-      },'pp-plain pp-snap');
       [add,del,wand,un].forEach(function(b){b.style.width='100%';});
-      var br=document.createElement('div');br.className='pp-brush';var lab=document.createElement('span');lab.textContent='붓 굵기';br.append(lab,dots[0],dots[1],dots[2]);ed.mark=mark;tools.append(add,del,wand,un,br,sn);wiz.querySelector('.pp-talk').after(tools);mark();
+      var br=document.createElement('div');br.className='pp-brush';var lab=document.createElement('span');lab.textContent='붓 굵기';br.append(lab,dots[0],dots[1],dots[2]);ed.mark=mark;tools.append(add,del,wand,un,br);wiz.querySelector('.pp-talk').after(tools);mark();
       choices.append(btn('check','다 됐어!',finishCut));
       choices.after(back('← 앞으로',function(){go(2);}));
     }
@@ -281,14 +275,12 @@ function packagePDF(images){
       text.textContent=say||'짜잔! 다 칠하면 이런 그림이야!';
       zoom(false);render();
       choices.className='pp-choices pp-two';
-      choices.append(btn('print','출력하기',doPrint),btn('down','PDF저장',doPdf));
-      var row=document.createElement('div');row.className='pp-optrow';
-      var opt=btn('','',function(){both=!both;setOpt();},'pp-plain'),setOpt=function(){opt.querySelector('span').textContent=(both?'☑':'☐')+' 완성 그림도 같이 받기';opt.setAttribute('aria-pressed',both);};
-      setOpt();row.append(opt);choices.before(row);
-      var links=document.createElement('div');links.className='pp-links';
+      choices.append(btn('print','출력하기',askPrint),btn('down','PDF저장',doPdf));
       var more=btn('','더 또렷하게',function(){bump+=8;applyLevel();upd();},'pp-plain'),less=btn('','더 큼직하게',function(){bump-=8;applyLevel();upd();},'pp-plain');
       var upd=function(){var n=cells();more.disabled=n>=80;less.disabled=n<=16;zoom(false);};
-      links.append(btn('','↻ 처음부터 다시 만들기',function(){go(1);},'pp-plain'),btn('','난이도 바꾸기',function(){go(3);},'pp-plain'),btn('',cutFile?'배경 다시 지우기':'배경 없애기',startCut,'pp-plain'),more,less);upd();
+      wiz.querySelector('.pp-adj').replaceChildren(more,less,btn('',cutFile?'배경 다시 없애기':'배경 없애기',startCut,'pp-plain'));upd();
+      var links=document.createElement('div');links.className='pp-links';
+      links.append(btn('','↻ 처음부터 다시 만들기',function(){go(1);},'pp-plain'));
       choices.after(links);
     }
     var box2=wiz.querySelector('.pp-box');box2.classList.remove('pp-pop');void wiz.offsetWidth;box2.classList.add('pp-pop');
@@ -339,7 +331,7 @@ function packagePDF(images){
       var auto=await findPerson(photo);sx.clearRect(0,0,w,h);sx.drawImage(auto,0,0,w,h);
       var d=sx.getImageData(0,0,w,h).data,a=new Uint8Array(w*h),hit=0;
       for(var i=0;i<a.length;i++){var v=(d[i*4+3]===255?d[i*4]:d[i*4+3])/255;if(v>.55){a[i]=1;hit++;}}
-      if(hit>=a.length*.02){keep=tidy(snap(tidy(a,w,h,Math.max(1,Math.round(Math.max(w,h)*.004))),px,w,h),w,h,0);kind='person';}
+      if(hit>=a.length*.02){keep=tidy(a,w,h,Math.max(1,Math.round(Math.max(w,h)*.004)));kind='person';}
     }catch(err){}
     if(!keep){keep=plainBg(px,w,h);if(keep)kind='plain';}   /* 2) 사람이 없으면 한 가지 색 바탕 지우기 */
     if(!keep){keep=new Uint8Array(w*h);keep.fill(1);}       /* 3) 그래도 안 되면 전부 남겨 두고 직접 지우기 */
@@ -360,29 +352,6 @@ function packagePDF(images){
       sizes.push(cnt);}
     var big=Math.max.apply(null,sizes);for(i=0;i<a.length;i++)if(a[i]&&sizes[lab[i]]<big*.05)a[i]=0;
     return a;
-  }
-  /* 외곽선 다듬기: 그림을 색이 비슷한 작은 조각들로 나눈 뒤, 조각마다 절반 넘게 칠해져 있으면 통째로 남기고 아니면 통째로 지운다.
-     그러면 대충 칠한 경계가 실제 그림의 윤곽선에 달라붙는다. */
-  function snap(keep,px,w,h){
-    var S=Math.max(6,Math.round(Math.max(w,h)/52)),gw=Math.ceil(w/S),gh=Math.ceil(h/S),n=gw*gh,N=w*h,m2=(22/S)*(22/S);
-    var cx=new Float32Array(n),cy=new Float32Array(n),cr=new Float32Array(n),cg=new Float32Array(n),cb=new Float32Array(n),lab=new Int32Array(N),dd=new Float32Array(N),k,x,y,i,it;
-    for(k=0;k<n;k++){x=Math.min(w-1,(k%gw)*S+(S>>1));y=Math.min(h-1,Math.floor(k/gw)*S+(S>>1));i=y*w+x;cx[k]=x;cy[k]=y;cr[k]=px[i*4];cg[k]=px[i*4+1];cb[k]=px[i*4+2];}
-    for(it=0;it<5;it++){
-      dd.fill(1e12);
-      for(k=0;k<n;k++){
-        var x0=Math.max(0,Math.floor(cx[k]-S)),x1=Math.min(w-1,Math.ceil(cx[k]+S)),y0=Math.max(0,Math.floor(cy[k]-S)),y1=Math.min(h-1,Math.ceil(cy[k]+S));
-        for(y=y0;y<=y1;y++)for(x=x0;x<=x1;x++){i=y*w+x;var dr=px[i*4]-cr[k],dg=px[i*4+1]-cg[k],db=px[i*4+2]-cb[k],dx=x-cx[k],dy=y-cy[k],D=dr*dr+dg*dg+db*db+(dx*dx+dy*dy)*m2;if(D<dd[i]){dd[i]=D;lab[i]=k;}}
-      }
-      var sx=new Float32Array(n),sy=new Float32Array(n),sr=new Float32Array(n),sg=new Float32Array(n),sb=new Float32Array(n),cnt=new Int32Array(n);
-      for(i=0;i<N;i++){k=lab[i];cnt[k]++;sx[k]+=i%w;sy[k]+=(i/w)|0;sr[k]+=px[i*4];sg[k]+=px[i*4+1];sb[k]+=px[i*4+2];}
-      for(k=0;k<n;k++)if(cnt[k]){cx[k]=sx[k]/cnt[k];cy[k]=sy[k]/cnt[k];cr[k]=sr[k]/cnt[k];cg[k]=sg[k]/cnt[k];cb[k]=sb[k]/cnt[k];}
-    }
-    var tot=new Int32Array(n),yes=new Int32Array(n),out=new Uint8Array(N);
-    for(i=0;i<N;i++){tot[lab[i]]++;if(keep[i])yes[lab[i]]++;}
-    for(i=0;i<N;i++)out[i]=yes[lab[i]]*2>tot[lab[i]]?1:0;
-    var o2=new Uint8Array(out);                      /* 톱니를 한 번 정리 */
-    for(y=1;y<h-1;y++)for(x=1;x<w-1;x++){i=y*w+x;o2[i]=out[i-w-1]+out[i-w]+out[i-w+1]+out[i-1]+out[i]+out[i+1]+out[i+w-1]+out[i+w]+out[i+w+1]>=5?1:0;}
-    return o2;
   }
   function near(px,i,j,T){return Math.abs(px[i*4]-px[j*4])+Math.abs(px[i*4+1]-px[j*4+1])+Math.abs(px[i*4+2]-px[j*4+2])<=T;}
   /* 테두리 색이 거의 한 가지일 때, 테두리에서 이어진 비슷한 색을 바탕으로 보고 지운다 */
@@ -440,6 +409,7 @@ function packagePDF(images){
     };
     view.onpointermove=function(e){if(ed.last&&e.isPrimary)dab(e);};
     view.onlostpointercapture=function(){ed.last=null;};
+    ['touchstart','touchmove'].forEach(function(t){view.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
     redraw();
   }
   /* 색 지우기: 누른 곳과 이어진 비슷한 색을 한 번에 지운다 */
@@ -482,26 +452,31 @@ function packagePDF(images){
   }
 
   /* ---------- 받기: 숫자 도안만, 또는 완성 그림까지 ---------- */
-  function fns(){return both?[sheet,finished]:[sheet];}
-  function doPrint(){
+  function askPrint(){
     if(busy||!p)return;
-    var commit=plan([p]);if(!commit)return;
+    var q=document.createElement('p');q.className='pp-q';q.textContent='완성 그림도 같이 출력할까요?';
+    var no=btn('','취소',function(){go(5);},'pp-plain');no.style.gridColumn='1/-1';
+    choices.replaceChildren(q,btn('check','같이 출력',function(){doPrint(true);}),btn('print','도안만',function(){doPrint(false);}),no);
+    q.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  function doPrint(both){
+    var commit=plan([p]);if(!commit){go(5);return;}
     var area=E('sheets');area.replaceChildren();
-    fns().forEach(function(fn){var c=cvs(1,1);fn(c,p,2480);area.append(c);});
-    commit();
+    (both?[sheet,finished]:[sheet]).forEach(function(fn){var c=cvs(1,1);fn(c,p,2480);area.append(c);});
+    commit();go(5);
     try{window.print();}catch(err){msg('인쇄 창을 열 수 없어요. PDF저장 후 인쇄해 주세요.');}
   }
   window.addEventListener('afterprint',function(){E('sheets').replaceChildren();});
-  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'&&document.body.dataset.pp==='5'){e.preventDefault();doPrint();}});
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'&&document.body.dataset.pp==='5'){e.preventDefault();askPrint();}});
   async function doPdf(){
     if(busy||!p)return;
     var commit=plan([p]);if(!commit)return;
     setBusy(true);
     try{
-      var c=cvs(1,1),imgs=[],list=fns();
+      var c=cvs(1,1),imgs=[],list=[sheet,finished];
       for(var i=0;i<list.length;i++){list[i](c,p,2480);var jpg=await new Promise(function(ok){c.toBlob(ok,'image/jpeg',.95);});if(!jpg)throw Error();imgs.push(jpg);}
       var pdf=packagePDF(imgs);commit();getFile(pdf,NAME+'-'+(p.title||'도안')+'.pdf');
-      msg(both?'PDF를 만들었어요. 1쪽은 숫자 도안, 2쪽은 완성 그림이에요.':'PDF를 만들었어요.');
+      msg('PDF를 만들었어요. 1쪽은 숫자 도안, 2쪽은 완성 그림이에요.');
     }catch(err){msg('PDF를 만들지 못했어요. 다시 시도해 주세요.');}
     setBusy(false);
   }
@@ -562,7 +537,7 @@ function layout(){
   const frame=document.createElement('iframe')
   frame.title='쿠팡 파트너스 광고'
   frame.width=width;frame.height=height
-  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox')
   frame.src='/banner/'+width
   box.replaceChildren(frame)
  }

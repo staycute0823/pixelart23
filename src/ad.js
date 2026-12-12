@@ -13,7 +13,7 @@ function layout(){
   const frame=document.createElement('iframe')
   frame.title='쿠팡 파트너스 광고'
   frame.width=width;frame.height=height
-  frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox')
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox')
   frame.src='/banner/'+width
   box.replaceChildren(frame)
  }
