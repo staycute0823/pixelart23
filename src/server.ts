@@ -1,5 +1,6 @@
 /* 사진 → 캐릭터 그림 (Cloudflare Workers AI, FLUX.2 klein 9B). 무료 할당량을 지키려고 IP당·하루 전체 횟수를 제한한다. */
 const TOON_PROMPT='Redraw the child in image 0 as a cute, simple cartoon character for a kids coloring book. Head and shoulders, front view, centered. Keep the same hairstyle, hair color, skin tone, eye shape and clothing colors so the child can recognize themself. Big friendly eyes, small smile, rosy cheeks. Bold clean black outlines of even thickness, flat solid colors only, no shading, no gradients, no texture, no background (pure white).'
+const FLAT_PROMPT='Redraw the character in image 0 as clean flat coloring-book art: keep exactly the same character, pose, expression and colors, but use bold clean black outlines of even thickness, flat solid colors only, no shading, no gradients, no texture, no shadow on the ground, pure white background.'
 const toonLog=new Map<string,number[]>()
 let toonDay='',toonTotal=0
 async function toon(req:Request){
@@ -11,7 +12,7 @@ async function toon(req:Request){
   const len=Number(req.headers.get('content-length')||0); if(len>400000)return Response.json({error:'too-big'},{status:413})
   const img=await req.blob(); if(!img.size||img.size>400000)return Response.json({error:'bad-image'},{status:400})
   used.push(Date.now());toonLog.set(ip,used);toonTotal++
-  const form=new FormData(); form.append('prompt',TOON_PROMPT); form.append('input_image_0',new Blob([await img.arrayBuffer()],{type:'image/jpeg'}),'face.jpg')
+  const form=new FormData(); form.append('prompt',new URL(req.url).searchParams.get('mode')==='flat'?FLAT_PROMPT:TOON_PROMPT); form.append('input_image_0',new Blob([await img.arrayBuffer()],{type:'image/jpeg'}),'face.jpg')
   form.append('width','768'); form.append('height','768')
   const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+acc+'/ai/run/@cf/black-forest-labs/flux-2-klein-9b',{method:'POST',headers:{Authorization:'Bearer '+tok},body:form})
   const j:any=await r.json().catch(()=>null)
