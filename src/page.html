@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pp-on{--ft:"YeogiOttaeJalnanGothic","Malgun Gothic",sans-serif;--fb:"Galmuri11","Malgun Gothic",sans-serif;--ink:#4a2545;--v:#a78bfa;--vd:#5b3bb5;--vl:#d9cdfa}
 body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;background:#c2f26a url("__PP_IMG_BASE__bg-day.webp") top center/100% auto no-repeat;color:var(--ink);font-family:var(--fb);letter-spacing:0;overflow-x:hidden}
 
-.pp-on:not([data-pp="5"]) .pp-card{display:none}
+.pp-on:not([data-pp="5"]) .pp-card,.pp-on:not([data-pp="5"]) .pp-down{display:none}
 
 /* 로고 + 무료 티켓 */
 .pp-on header{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 12px 0 14px;position:relative;z-index:5}
@@ -78,6 +78,10 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 
 /* 완성 카드 */
 .pp-card{margin:-4px 8% 0;position:relative;z-index:1;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--vl),-4px 0 0 #a48cf0,4px 0 0 #a48cf0,0 -4px 0 #a48cf0,0 4px 0 #a48cf0}
+.pp-done{padding:15px}
+.pp-done canvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.pp-down{width:fit-content;margin:18px auto 16px;padding:5px 14px;background:rgba(255,255,255,.85);font:700 15px/1.4 var(--fb);color:#4b2e83;text-align:center;animation:pp-hop 1.2s ease-in-out infinite}
+.pp-down+.pp-card{margin-top:0}
 .pp-pv{margin:0;padding:15px;aspect-ratio:210/297;overflow:auto}
 .pp-pv canvas{display:block;width:100%;height:auto}
 .pp-pv.pp-zoomed canvas{width:230%}
@@ -101,18 +105,19 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 .partner p{font:400 10px/1.5 var(--fb);color:#4d5c2a;margin:8px auto 0;width:95%;word-break:keep-all}
 #adbox{width:100%;overflow:hidden}
 #adbox iframe{display:block;border:0;margin:auto;transform-origin:top center}
-.pp-copy{font:400 10px/1.5 var(--fb);color:#4d5c2a;text-align:center;margin:6px 0 0}
+.pp-copy{font:400 10px/1.5 var(--fb);color:#4d5c2a;text-align:center;margin:26px 0 0}
+.partner:not([hidden])+.pp-copy{margin-top:6px}
 .pp-busy .pp-choices,.pp-busy .pp-tools,.pp-busy .pp-back,.pp-busy .pp-links{opacity:.45;pointer-events:none}
 .pp-pop{animation:pp-pop .22s steps(3)}
 @keyframes pp-pop{from{transform:scale(.94);opacity:.5}}
 
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:95%;width:max-content;color:#fff;padding:12px 18px;z-index:9;pointer-events:none;background:#4b2e83;font:700 15px var(--fb)}
 @media(max-width:400px){.pp-box{font-size:17px}.pp-wiz .pp-c{font-size:23px}.pp-grid .pp-c{font-size:22px}.pp-two .pp-c{font-size:16px}.pp-two .pp-c img{width:32px;height:32px}.pp-pill{font-size:12px}.pp-pill img{width:22px;height:22px}.pp-on[data-pp="5"] .pp-box{font-size:16px}.pp-wiz .pp-tools .pp-c{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.pp-hop,.pp-pop{animation:none}}
+@media(prefers-reduced-motion:reduce){.pp-hop,.pp-pop,.pp-down{animation:none}}
 }
 </style></head><body class="pp-on">
 <header><div class="brand"><img src="__PP_IMG_BASE__logo.webp" alt="픽셀아트 만들기!"></div><button type="button" class="pp-pill" aria-expanded="false"></button><p class="pp-info" hidden><b>· 그림은 내 기기 안에서만 바뀌어요.</b><b>· 같은 도안은 다시 뽑아도 무료예요.</b><b>· 10장 3,000원 이용권은 준비 중이에요.</b></p></header>
-<main class="pp-wiz"><div class="pp-scene"></div><div class="pp-talk"><span class="pp-name"><i></i>뭉치<i></i></span><div class="pp-box"><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-text" role="status"></span></div></div><div class="pp-card"><div class="pp-pv"><canvas id="pv" aria-label="완성된 도안 미리보기"></canvas></div><button type="button" class="pp-zoom" aria-label="크게 보기"><img src="__PP_IMG_BASE__i-zoom.webp" alt=""></button></div><div class="pp-choices"></div><input type="file" id="pick" accept="image/*" hidden></main>
+<main class="pp-wiz"><div class="pp-scene"></div><div class="pp-talk"><span class="pp-name"><i></i>뭉치<i></i></span><div class="pp-box"><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-text" role="status"></span></div></div><div class="pp-card pp-done"><canvas id="pvDone" aria-label="다 칠한 완성 그림"></canvas></div><p class="pp-down">▼ 아래로 내리면 숫자 도안이 있어요 ▼</p><div class="pp-card"><div class="pp-pv"><canvas id="pv" aria-label="완성된 도안 미리보기"></canvas></div><button type="button" class="pp-zoom" aria-label="크게 보기"><img src="__PP_IMG_BASE__i-zoom.webp" alt=""></button></div><div class="pp-choices"></div><input type="file" id="pick" accept="image/*" hidden></main>
 <section class="partner" aria-label="쿠팡 파트너스 광고"><div id="adbox"></div><p>광고 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
 <p class="pp-copy">© 2026 픽셀아트 만들기</p>
 <div id="sheets"></div><div id="toast" hidden role="status"></div>
@@ -200,7 +205,10 @@ function packagePDF(images){
   var pv=E('pv'),pvBox=wiz.querySelector('.pp-pv'),pick=E('pick'),pill=document.querySelector('.pp-pill'),info=document.querySelector('.pp-info');
   function zoom(on){pvBox.classList.toggle('pp-zoomed',on);if(!on)pvBox.scrollTo(0,0);}
   wiz.querySelector('.pp-zoom').onclick=function(){zoom(!pvBox.classList.contains('pp-zoomed'));};
-  function render(){sheet(pv,p,1240);}
+  function render(){
+    sheet(pv,p,1240);
+    var d=E('pvDone'),k=Math.max(4,Math.floor(900/Math.max(p.w,p.h)));d.width=p.w*k;d.height=p.h*k;paint(d.getContext('2d'),p,0,0,k,true);
+  }
   function msg(t){var o=E('toast');o.textContent=t;o.hidden=false;clearTimeout(timer);timer=setTimeout(function(){o.hidden=true;},3300);}
   window.meter=function(){pill.innerHTML=ic('ticket')+'<span>무료 '+Math.max(0,2-issued().length)+'장 남음</span>';};
   meter();window.addEventListener('storage',meter);
@@ -270,7 +278,7 @@ function packagePDF(images){
     }
     if(step===5){
       scene.innerHTML=cat('complete');
-      text.textContent=say||'짜잔! 도안이 완성됐어!';
+      text.textContent=say||'짜잔! 다 칠하면 이런 그림이야!';
       zoom(false);render();
       choices.className='pp-choices pp-two';
       choices.append(btn('print','출력하기',doPrint),btn('down','PDF저장',doPdf));
@@ -463,9 +471,11 @@ function packagePDF(images){
     for(var i=3;i<d.length;i+=4)if(d[i]>127){hit++;var q=(i-3)/4,qx=q%mw,qy=(q-qx)/mw;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy;}
     if(hit<d.length/4*.01){text.textContent='남길 곳을 분홍색으로 칠해 줘!';return;}
     /* 칠한 곳만 딱 맞게 잘라서 도안 칸을 크게 쓴다 */
-    var f=ed.photo.width/mw,pad=2,cx=Math.max(0,x0-pad)*f,cy=Math.max(0,y0-pad)*f,cw=Math.min(mw,x1+1+pad)*f-cx,ch=Math.min(mh,y1+1+pad)*f-cy;
-    var o=document.createElement('canvas');o.width=Math.max(1,Math.round(cw));o.height=Math.max(1,Math.round(ch));var x=o.getContext('2d');
-    x.drawImage(ed.mask,-cx,-cy,ed.photo.width,ed.photo.height);x.globalCompositeOperation='source-in';x.drawImage(ed.photo,-cx,-cy);
+    /* 그림 둘레에 빈칸을 조금 남기고, 세로로 너무 길면 양옆에 빈칸을 더 둔다 */
+    var f=ed.photo.width/mw,bw=x1-x0+1,bh=y1-y0+1,pad=Math.round(Math.max(bw,bh)*.08),bx=x0-pad,by=y0-pad;bw+=2*pad;bh+=2*pad;
+    if(bw<bh*.8){var ex=Math.round((bh*.8-bw)/2);bx-=ex;bw+=2*ex;}
+    var o=document.createElement('canvas');o.width=Math.max(1,Math.round(bw*f));o.height=Math.max(1,Math.round(bh*f));var x=o.getContext('2d');
+    x.drawImage(ed.mask,-bx*f,-by*f,ed.photo.width,ed.photo.height);x.globalCompositeOperation='source-in';x.drawImage(ed.photo,-bx*f,-by*f);
     var blob=await new Promise(function(ok){o.toBlob(ok,'image/png');});
     cutFile=new File([blob],(file.name||'사진').replace(/\.[^.]+$/,'')+'.png',{type:'image/png'});
     go(3);
@@ -510,7 +520,7 @@ function packagePDF(images){
     var g=sheetPage(c,width),ctx=g.ctx,tx=g.tx;
     tx((r.title||'나만의 그림')+'  ·  완성 그림',10,12.5,6,'#302a45',true,'left',190);
     tx('다 칠하면 이런 그림이 돼요. 색칠할 때 옆에 두고 보세요.',10,17.6,2.9,'#5a5170',false);
-    var top=23,bottom=287.5,d=Math.min(194/r.w,(bottom-top)/r.h),x=(210-r.w*d)/2,y=top+(bottom-top-r.h*d)/2;
+    var top=28,bottom=268,d=Math.min(172/r.w,214/r.h),x=(210-r.w*d)/2,y=top+(bottom-top-r.h*d)/2;
     paint(ctx,r,x,y,d);mesh(ctx,x,y,d,r,'rgba(90,80,110,.2)',Math.min(.15,d*.05));
     ctx.strokeStyle='#625c70';ctx.lineWidth=.25;ctx.strokeRect(x,y,d*r.w,d*r.h);
   }
@@ -526,7 +536,7 @@ function packagePDF(images){
       var cv=rgb(color),near=NK.slice().sort(function(a,b){return dist(cv,rgb('#'+NAMES[a]))-dist(cv,rgb('#'+NAMES[b]));})[0];
       tx(i+1,x+3.4,y+1.2,3.4,'#302a45',true);tx(near,x+8.6,y+1.05,2.7,'#484154',false,'left',space-10);
     });
-    var top=Math.max(32.5,23.6+(rows-1)*rh+5),bottom=287.5,d=Math.min(194/r.w,(bottom-top)/r.h),x=(210-r.w*d)/2,y=top+(bottom-top-r.h*d)/2;
+    var top=Math.max(32.5,23.6+(rows-1)*rh+5)+4,bottom=268,d=Math.min(172/r.w,Math.min(214,bottom-top)/r.h),x=(210-r.w*d)/2,y=top+(bottom-top-r.h*d)/2;
     mesh(ctx,x,y,d,r,'#aaa5b6',Math.min(.17,d*.055));
     ctx.strokeStyle='#625c70';ctx.lineWidth=.25;ctx.strokeRect(x,y,d*r.w,d*r.h);
     r.a.forEach(function(v,i){if(!v)return;var s=Math.min(3.7,d*(v>9?.55:.65));tx(v,x+(i%r.w+.5)*d,y+(Math.floor(i/r.w)+.5)*d+s*.35,s,'#b4b0bf',false,'center',d*.91);});
