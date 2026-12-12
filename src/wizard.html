@@ -1,9 +1,10 @@
 <!-- ===== 픽셀 소풍 · 뭉치 대화형 화면 ===== -->
 <style id="pp-wizard-style">
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/jua@5.3.1/index.css');
+@font-face{font-family:'IsYun';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-weight:normal;font-display:swap}
+@font-face{font-family:'YeogiOttaeJalnanGothic';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_231029@1.1/JalnanGothic.woff') format('woff');font-weight:normal;font-display:swap}
 @media screen{
-.pp-on{--ink:#503739;--pink:#FF5984;--blue:#6DD9FF;--mint:#69E8B4;--sun:#FFDB58;--coral:#FF956A}
-body.pp-on{background-color:#FFF6E8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' opacity='.4'%3E%3Crect x='30' y='60' width='9' height='9' rx='2' fill='%236DD9FF'/%3E%3Crect x='44' y='76' width='9' height='9' rx='2' fill='%23FF5984'/%3E%3Crect x='360' y='250' width='9' height='9' rx='2' fill='%2369E8B4'/%3E%3Cpath d='M380 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23FFDB58'/%3E%3Cpath d='M40 320l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%23FFDB58'/%3E%3C/svg%3E");color:var(--ink)}
+.pp-on{--ft:"YeogiOttaeJalnanGothic","Malgun Gothic",sans-serif;--fb:"IsYun","Malgun Gothic",sans-serif;--ink:#503739;--pink:#FF5984;--blue:#6DD9FF;--mint:#69E8B4;--sun:#FFDB58;--coral:#FF956A}
+body.pp-on{background:#FFF6E8;color:var(--ink)}
 
 /* 안 쓰는 것 숨기기 */
 .pp-on aside,.pp-on #projectActions,.pp-on .boardhead,.pp-on .foot,.pp-on .tray,.pp-on main>footer,.pp-on #quota{display:none!important}
@@ -13,14 +14,13 @@ body.pp-on{background-color:#FFF6E8;background-image:url("data:image/svg+xml,%3C
 /* 로고 + 무료 안내 */
 .pp-on header{background:none;border:0}
 .pp-on header>div{width:min(560px,94%);min-height:0;padding:16px 0 4px}
-.pp-on .brand{font:400 34px/1.1 "Jua","Malgun Gothic",sans-serif;letter-spacing:0;gap:6px}
-.pp-on .brand svg{width:38px;height:38px;display:block}
-.pp-on .brand svg path:nth-child(1){fill:var(--ink)}
-.pp-on .brand svg path:nth-child(2){fill:var(--pink)}
-.pp-on .brand svg path:nth-child(4){fill:var(--ink)}
+.pp-on .brand{font:400 30px/1.1 var(--ft);letter-spacing:0;gap:7px}
+.pp-on .brand svg{display:none}
+.pp-on .brand::before{content:"";width:36px;height:32px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-.6 -.6 8.2 7.2' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z' fill='%23FF5984' stroke='%23503739' stroke-width='.7' stroke-linejoin='round'/%3E%3Crect x='1.2' y='1.1' width='1' height='1' fill='%23fff' opacity='.85'/%3E%3C/svg%3E") center/contain no-repeat}
 .pp-on .brand b{font-weight:400;color:var(--pink);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
-.pp-on .brand span{color:var(--sun)}
-.pp-pill{font:400 15px/1 "Jua","Malgun Gothic",sans-serif;color:var(--ink);background:#fffdf8;border:2px dashed var(--ink);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.pp-on .brand .pp-y{color:#FFD23F}
+.pp-on .brand .pp-g{color:#8ADB5E}
+.pp-pill{font:400 14px/1 var(--ft);color:var(--ink);background:#fffdf8;border:2px dashed var(--ink);border-radius:999px;padding:7px 14px;white-space:nowrap}
 .pp-on .partner{background:transparent}
 
 /* 배치 */
@@ -31,7 +31,7 @@ body.pp-on main{display:block;width:min(560px,94%);padding:10px 0 34px}
 .pp-on #board{pointer-events:none;cursor:default;outline:2px solid #e9dccd;box-shadow:none}
 .pp-top{display:flex;align-items:flex-end;gap:10px;padding:0 10px;margin-bottom:-13px;position:relative;z-index:2}
 .pp-top img{width:150px;height:auto;display:block}
-.pp-say{position:relative;font:400 19px/1.3 "Jua","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--pink);border-radius:50%/46%;padding:14px 22px;margin-bottom:30px;text-align:center;white-space:pre-line}
+.pp-say{position:relative;font:400 18px/1.35 var(--ft);color:var(--ink);background:#fff;border:3px solid var(--pink);border-radius:50%/46%;padding:14px 22px;margin-bottom:30px;text-align:center;white-space:pre-line}
 .pp-say::before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-left:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(45deg)}
 @media(min-width:900px){
 body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:28px;align-items:start;width:min(1020px,94%)}
@@ -44,43 +44,48 @@ body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-temp
 }
 
 /* 뭉치 + 대화창 */
-.pp-wiz{font-family:"Jua","Malgun Gothic",sans-serif;letter-spacing:0}
+.pp-wiz{font-family:var(--fb);letter-spacing:0}
 .pp-scene{text-align:center}
-.pp-hold{position:relative;display:inline-block;width:min(64vw,260px)}
+.pp-hold{position:relative;display:inline-block;width:min(80vw,350px);margin-top:6px}
+.pp-wiz svg.pp-deco{position:absolute;left:-9%;top:-3%;width:118%;height:104%;overflow:visible;z-index:0}
+.pp-tw{transform-box:fill-box;transform-origin:center;animation:pp-tw 2.4s ease-in-out infinite}
+@keyframes pp-tw{50%{transform:scale(.55);opacity:.55}}
 .pp-hold::after{content:"";position:absolute;left:14%;right:14%;bottom:1%;height:9%;background:var(--blue);opacity:.75;border-radius:50%;z-index:0}
 .pp-hold img.pp-m{position:relative;z-index:1;width:100%;height:auto;display:block}
 .pp-hold img.pp-card{position:absolute;z-index:2;left:44%;top:59.5%;width:24%;height:20.5%;object-fit:contain;transform:rotate(-6deg);border-radius:3px}
 .pp-edit{display:inline-block;max-width:100%;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--ink);background:#fff;line-height:0}
 .pp-edit canvas{display:block;max-width:100%;max-height:62vh;height:auto;touch-action:none;cursor:crosshair}
-.pp-talk{display:flex;align-items:flex-end;margin-top:22px}
+.pp-talk{display:flex;align-items:flex-end;margin-top:26px}
 .pp-talk img.pp-m{width:104px;height:auto;flex:none;margin:0 -6px -2px -4px;position:relative;z-index:1}
 .pp-wiz.pp-big .pp-talk img.pp-m,.pp-wiz[data-step="4"] .pp-talk img.pp-m{display:none}
-.pp-box{position:relative;flex:1;min-width:0;background:#fffdf8;border:2.5px dashed var(--pink);border-radius:22px;padding:26px 16px 16px;font-size:21px;line-height:1.45;text-align:center;white-space:pre-line;word-break:keep-all}
+.pp-box{position:relative;flex:1;min-width:0;background:#fffdf8;border:2.5px dashed var(--pink);border-radius:22px;padding:28px 16px 18px;font-size:27px;line-height:1.35;text-align:center;white-space:pre-line;word-break:keep-all}
 .pp-wiz[data-step="4"] .pp-box{display:none}
-.pp-name{position:absolute;top:-19px;left:14px;background:var(--blue);color:var(--ink);border-radius:999px;padding:1px 18px;font-size:19px;line-height:1.7;box-shadow:0 3px 0 rgba(80,55,57,.18)}
+.pp-wiz:not(.pp-big) .pp-box{font-size:22px;padding:26px 12px 14px}
+.pp-name{position:absolute;top:-20px;left:14px;background:var(--blue);color:var(--ink);border-radius:999px;padding:2px 20px 0;font:400 19px/1.8 var(--ft);box-shadow:0 3px 0 rgba(80,55,57,.18)}
 .pp-choices{display:grid;gap:12px;margin-top:16px}
 .pp-choices.pp-grid{grid-template-columns:1fr 1fr}
-.pp-wiz .pp-c{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;white-space:normal;border:2.5px solid #e03a68;border-radius:999px;padding:12px 16px;font:400 23px/1.2 "Jua","Malgun Gothic",sans-serif;color:#fff;-webkit-text-stroke:4px #d93a68;paint-order:stroke fill;background:linear-gradient(#ff86a5,var(--pink) 55%,#f64878);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 #d93a68;transition:transform .08s,box-shadow .08s}
+.pp-wiz .pp-c{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;white-space:normal;border:2.5px solid #e03a68;border-radius:999px;padding:15px 16px;font:400 23px/1.2 var(--ft);color:#fff;-webkit-text-stroke:3.5px #d93a68;paint-order:stroke fill;background:linear-gradient(#ff86a5,var(--pink) 55%,#f64878);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 5px 0 #d93a68;transition:transform .08s,box-shadow .08s}
 .pp-wiz .pp-c:hover{border-color:#e03a68;filter:brightness(1.03)}
 .pp-wiz .pp-c:active{transform:translateY(4px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 1px 0 #d93a68}
 .pp-wiz .pp-c.pp-mint{border-color:#2fb984;-webkit-text-stroke-color:#2aa877;background:linear-gradient(#8ff2c8,var(--mint) 55%,#4fd9a0);box-shadow:inset 0 3px 0 rgba(255,255,255,.5),0 5px 0 #2aa877}
 .pp-wiz .pp-c.pp-mint:hover{border-color:#2fb984}
-.pp-wiz .pp-c.pp-plain{border-color:var(--ink);color:var(--ink);-webkit-text-stroke:0;background:#fff;box-shadow:0 4px 0 var(--ink);font-size:18px;padding:9px 12px;gap:6px}
+.pp-wiz .pp-c.pp-plain{border-color:var(--ink);color:var(--ink);-webkit-text-stroke:0;background:#fff;box-shadow:0 4px 0 var(--ink);font-size:16px;padding:10px 10px;gap:6px}
 .pp-wiz .pp-c.pp-plain:hover{border-color:var(--ink)}
 .pp-wiz .pp-c.pp-plain[aria-pressed=true]{background:var(--sun)}
+.pp-c svg.pp-art{width:50px;height:42px;stroke:none;transform:rotate(-7deg);margin:-6px 0}
 .pp-c svg{width:30px;height:30px;flex:none;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
-.pp-c small{display:block;font:12px/1.3 "Malgun Gothic",Arial,sans-serif;color:#8a6f60;letter-spacing:-.3px;-webkit-text-stroke:0}
+.pp-c small{display:block;font:15px/1.2 var(--fb);color:#8a6f60;-webkit-text-stroke:0}
 .pp-c .pp-e{font-size:22px;-webkit-text-stroke:0}
 .pp-wiz .pp-c:disabled{opacity:.4}
 .pp-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.pp-wiz .pp-tools .pp-c{padding:9px 2px;font-size:16px;gap:3px}
+.pp-wiz .pp-tools .pp-c{padding:10px 2px;font-size:14px;gap:3px}
 .pp-tools .pp-e{font-size:18px}
-.pp-brush{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#8a6f60}
+.pp-brush{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;color:#8a6f60}
 .pp-wiz .pp-brush .pp-dot{width:46px;height:46px;padding:0;flex:none}
 .pp-dot i{display:block;flex:none;border-radius:50%;background:var(--ink)}
-.pp-size{grid-column:1/-1;margin:-2px 0 0;text-align:center;font:12px/1.5 "Malgun Gothic",Arial,sans-serif;color:#8a6f60}
-.pp-wiz .pp-back{display:block;margin:14px auto 0;background:none;border:0;box-shadow:none;padding:4px 8px;font:400 15px "Jua","Malgun Gothic",sans-serif;color:#9a7b68;text-decoration:underline}
-.pp-note{font:12px/1.6 "Malgun Gothic",Arial,sans-serif;color:#9a7b68;text-align:center;margin:18px 0 0;word-break:keep-all}
+.pp-size{grid-column:1/-1;margin:-2px 0 0;text-align:center;font:16px/1.4 var(--fb);color:#8a6f60}
+.pp-wiz .pp-back{display:block;margin:14px auto 0;background:none;border:0;box-shadow:none;padding:4px 8px;font:400 19px var(--fb);color:#9a7b68;text-decoration:underline}
+.pp-note{font:16px/1.5 var(--fb);color:#9a7b68;text-align:center;margin:18px 0 0;word-break:keep-all}
 .pp-busy .pp-choices,.pp-busy .pp-tools,.pp-busy .pp-back{opacity:.4;pointer-events:none}
 .pp-busy .pp-hold img.pp-m{animation:pp-wig .5s ease-in-out infinite alternate}
 @keyframes pp-wig{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
@@ -91,10 +96,10 @@ body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-temp
 .pp-on dialog{border:3px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink)}
 .pp-on dialog button{border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 3px 0 var(--ink)}
 .pp-on .primary{background:var(--pink);border-color:var(--ink);color:#fff}
-.pp-on #toast{background:var(--ink);border-radius:999px;font-family:"Jua","Malgun Gothic",sans-serif}
+.pp-on #toast{background:var(--ink);border-radius:999px;font-family:var(--fb);font-size:18px}
 .pp-on input[type=checkbox]{accent-color:var(--pink)}
-@media(max-width:420px){.pp-on .brand{font-size:28px}.pp-on .brand svg{width:30px;height:30px}.pp-pill{font-size:13px;padding:6px 10px}.pp-box{font-size:19px}.pp-wiz .pp-c{font-size:21px}.pp-wiz .pp-c.pp-plain{font-size:16px}.pp-top img{width:124px}.pp-say{font-size:17px;padding:12px 16px}}
-@media(prefers-reduced-motion:reduce){.pp-busy .pp-hold img.pp-m,.pp-pop{animation:none}}
+@media(max-width:420px){.pp-on .brand{font-size:25px}.pp-on .brand::before{width:30px;height:27px}.pp-pill{font-size:12px;padding:6px 10px}.pp-box{font-size:24px}.pp-wiz .pp-c{font-size:21px}.pp-wiz .pp-c.pp-plain{font-size:15px}.pp-wiz .pp-tools .pp-c{font-size:13px}.pp-top img{width:124px}.pp-say{font-size:16px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){.pp-busy .pp-hold img.pp-m,.pp-pop,.pp-tw{animation:none}}
 }
 </style>
 <script>
@@ -110,7 +115,9 @@ body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-temp
   var MP='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
   var PINK='#ff5984';
   var file=null,url=null,level=1,busy=false,seg=null,isPhoto=false,bump=0,ed=null;
-  var IC={pic:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',ok:'<path d="M4 12.5l5 5L20 6.5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',print:'<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/>',down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
+  var IC={ok:'<path d="M4 12.5l5 5L20 6.5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',print:'<path d="M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z"/>',down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>'};
+  var ART='<svg class="pp-art" viewBox="0 0 32 27" aria-hidden="true"><rect x="1" y="1" width="30" height="25" rx="4" fill="#fff"/><rect x="4" y="4" width="24" height="19" rx="2" fill="#8FDCFF"/><circle cx="21.5" cy="9.5" r="3" fill="#FFDB58"/><path d="M4 21l6.5-7 5 5 3.5-3 9 7.5V21a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="#5FCB7E"/></svg>';
+  var DECO='<svg class="pp-deco" viewBox="0 0 100 100" aria-hidden="true"><g class="pp-tw"><path d="M9 12l1.7 4.4 4.4 1.7-4.4 1.7L9 24.2l-1.7-4.4-4.4-1.7 4.4-1.7z" fill="#FFDB58"/></g><g class="pp-tw" style="animation-delay:.9s"><path d="M94 60l1.4 3.6 3.6 1.4-3.6 1.4L94 70l-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#FFDB58"/></g><rect x="1" y="30" width="3.3" height="3.3" rx=".7" fill="#6DD9FF"/><rect x="5.6" y="35.2" width="3.3" height="3.3" rx=".7" fill="#FF5984"/><rect x="2" y="63" width="3.3" height="3.3" rx=".7" fill="#69E8B4"/><g transform="translate(91 13)" stroke="#503739" stroke-width="1.1"><circle cx="0" cy="-3.6" r="3.1" fill="#fff"/><circle cx="3.42" cy="-1.11" r="3.1" fill="#fff"/><circle cx="2.12" cy="2.91" r="3.1" fill="#fff"/><circle cx="-2.12" cy="2.91" r="3.1" fill="#fff"/><circle cx="-3.42" cy="-1.11" r="3.1" fill="#fff"/><circle r="2.3" fill="#FFDB58"/></g><g stroke="#FFDB58" stroke-width="2.3" stroke-linecap="round" fill="none"><path d="M90 35l5-4M92 42.5l6-1M90 49l5 2"/></g></svg>';
   function m(n,cls){return '<img class="'+(cls||'pp-m')+'" src="'+IMG+'moongchi-'+n+'.webp" alt="" draggable="false">';}
 
   /* ---------- 화면 뼈대 ---------- */
@@ -124,16 +131,17 @@ body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-temp
   var pill=document.createElement('span');pill.className='pp-pill';document.querySelector('header>div').appendChild(pill);
   function left(){var q=/(\d+)장 남음/.exec(E('quota').textContent);pill.textContent=q?'무료 '+q[1]+'장 남음':'무료 체험';}
   left();new MutationObserver(left).observe(E('quota'),{childList:true,characterData:true,subtree:true});
+  var bb=document.querySelector('.brand b');if(bb)bb.innerHTML='픽셀 <span class="pp-y">소</span><span class="pp-g">풍</span>';
   document.body.classList.add('pp-on');
 
   function btn(icon,label,fn,cls,sub){
     var b=document.createElement('button');b.type='button';b.className='pp-c'+(cls?' '+cls:'');
-    b.innerHTML=(IC[icon]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[icon]+'</svg>':icon?'<span class="pp-e">'+icon+'</span>':'')+'<span>'+label+(sub?'<small>'+sub+'</small>':'')+'</span>';
+    b.innerHTML=(icon==='pic'?ART:IC[icon]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[icon]+'</svg>':icon?'<span class="pp-e">'+icon+'</span>':'')+'<span>'+label+(sub?'<small>'+sub+'</small>':'')+'</span>';
     b.onclick=fn;return b;
   }
   function back(label,fn){var b=document.createElement('button');b.type='button';b.className='pp-back';b.textContent=label;b.onclick=fn;return b;}
   function setBusy(on,say){busy=on;wiz.classList.toggle('pp-busy',on);if(say)text.textContent=say;if(on&&wiz.classList.contains('pp-big')){var i=scene.querySelector('img.pp-m');if(i)i.src=IMG+'moongchi-5.webp';var c=scene.querySelector('.pp-card');if(c)c.remove();}}
-  function hold(n,card){scene.innerHTML='<div class="pp-hold">'+m(n)+(card?'<img class="pp-card" alt="고른 그림" src="'+card+'">':'')+'</div>';}
+  function hold(n,card){scene.innerHTML='<div class="pp-hold">'+DECO+m(n)+(card?'<img class="pp-card" alt="고른 그림" src="'+card+'">':'')+'</div>';}
 
   function go(step,say,sad){
     wiz.dataset.step=step;document.body.dataset.pp=step;
@@ -154,7 +162,7 @@ body.pp-on[data-pp="3"] main,body.pp-on[data-pp="4"] main{display:grid;grid-temp
     if(step==='m'){
       face.src=IMG+'moongchi-'+(sad?6:5)+'.webp';
       var box=document.createElement('div');box.className='pp-edit';box.append(ed.view);scene.append(box);
-      text.textContent=say||'분홍색으로 칠한 곳만 남길게.\n더 칠하거나 지워서 고쳐 줘!';
+      text.textContent=say||'분홍색 부분만 남길게.\n더 칠하거나 지워서 고쳐 줘!';
       var tools=document.createElement('div');tools.className='pp-tools';
       var add=btn('🖌️','칠하기',function(){ed.tool='add';mark();},'pp-plain'),del=btn('🧽','지우기',function(){ed.tool='del';mark();},'pp-plain');
       var dots=[10,18,28].map(function(px,i){var b=btn('','',function(){ed.size=i;mark();},'pp-plain pp-dot');b.innerHTML='<i style="width:'+px+'px;height:'+px+'px"></i>';b.setAttribute('aria-label',['가는 붓','보통 붓','굵은 붓'][i]);return b;});
