@@ -11,6 +11,9 @@ assert '`' not in snip and '${' not in snip
 a = '"</script></body></html>" + "\\n" +\n'
 assert s.count(a) == 1
 s = s.replace(a, '"</script>" + "\\n" +\n' + ''.join(json.dumps(l, ensure_ascii=False) + ' + "\\n" +\n' for l in snip.split('\n')) + '"</body></html>" + "\\n" +\n')
+t = '<title>픽셀 소풍 · 나만의 색칠 도안</title>'
+assert s.count(t) == 1
+s = s.replace(t, '<title>픽셀아트 만들기! · 나만의 숫자 색칠 도안</title>')
 c = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;"
 assert s.count(c) == 1
 J = 'https://cdn.jsdelivr.net'
