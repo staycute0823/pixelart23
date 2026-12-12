@@ -95,6 +95,8 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 /* 남길 곳 칠하기 */
 .pp-edit{display:inline-block;max-width:86%;background:#fff;padding:7px;line-height:0;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px var(--vl),-4px 0 0 #a48cf0,4px 0 0 #a48cf0,0 -4px 0 #a48cf0,0 4px 0 #a48cf0}
 .pp-edit canvas{display:block;max-width:100%;max-height:430px;height:auto;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.pp-crop canvas{cursor:move}
+.pp-tools.pp-two3{grid-template-columns:repeat(2,1fr)}
 .pp-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin:22px 5% 0}
 
 .pp-wiz .pp-tools .pp-c{font-size:14px;padding:8px 2px 9px}
@@ -170,7 +172,7 @@ function convert(r){
  for(let v=start;v<f-start;v++)for(let u=start;u<f-start;u++){let t=((j*f+v)*c.width+i*f+u)*4;if(data[t+3]>96)pixels.push([data[t],data[t+1],data[t+2]])}
  if(pixels.length<(r.exact?20:7)){samples.push(null);continue}
  let val=[0,1,2].map(a=>{let ns=pixels.map(t=>t[a]);return r.exact?ns.sort((a,b)=>a-b)[Math.floor(ns.length*.72)]:Math.round(ns.reduce((x,y)=>x+y,0)/ns.length)})
- samples.push(r.white&&Math.min(...val)>241?null:val)
+ samples.push(r.white&&Math.min(...val)>228&&Math.max(...val)-Math.min(...val)<24?null:val)
  }
  Object.assign(r,quant(samples,r.count));r.touched=false;r.base=null
 }
@@ -196,9 +198,10 @@ function packagePDF(images){
   var NAME='픽셀아트 만들기';
   var COUNTS=[4,6,8,10],SIZES=[24,32,40,48],PHOTO=[48,64,72,80]; /* 난이도별 색 수 · 긴 쪽 칸 수(그림 / 사진) */
   var LV=['아주 쉬움','쉬움','보통','어려움'];
-  var MP='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+  var TV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/';         /* 구글 MediaPipe (Apache-2.0) */
+  var MODEL=new URL('../model/selfie_multiclass_256x256.tflite',IMG).href;       /* 머리카락·얼굴·몸·옷을 나눠 주는 모델 (Apache-2.0) */
   var PINK='#ff5984';
-  var p=null,file=null,cutFile=null,url=null,level=1,busy=false,seg=null,isPhoto=false,bump=0,ed=null,timer;
+  var p=null,file=null,cutFile=null,url=null,level=1,busy=false,seg=null,isPhoto=false,bump=0,ed=null,vivid=true,gains=null,timer;
   function ic(n){return '<img src="'+IMG+'i-'+n+'.webp" alt="" draggable="false">';}
   function cat(n,card){return '<div class="pp-hold pp-hop"><img class="pp-m" src="'+IMG+'m-'+n+'.webp" alt="" draggable="false">'+(card?'<img class="pp-card" alt="고른 그림" src="'+card+'">':'')+'</div>';}
 
@@ -240,9 +243,19 @@ function packagePDF(images){
       choices.append(btn('pic','그대로 쓸래',function(){cutFile=null;isPhoto=false;go(3);}),btn('person','배경 없앨래',startCut,'pp-mint'));
       choices.after(back('← 다른 그림 고르기',function(){go(1);}));
     }
+    if(step==='c'){
+      var cb=document.createElement('div');cb.className='pp-edit pp-crop';cb.append(cr.view);scene.append(cb);
+      text.textContent=say||'얼굴 위주로 잘라 줄게!\n네모를 끌어서 얼굴에 맞춰 줘.';
+      var ct=document.createElement('div');ct.className='pp-tools pp-two3';
+      ct.append(btn('','네모 크게',function(){sizeBox(1.15);},'pp-plain'),btn('','네모 작게',function(){sizeBox(1/1.15);},'pp-plain'));
+      wiz.querySelector('.pp-talk').after(ct);
+      choices.append(btn('check','이대로 자를래',function(){cutFace(cr.box);}));
+      var cl=document.createElement('div');cl.className='pp-links';cl.append(btn('','자르지 않고 사진 전체 쓸래',function(){cutFace(null);},'pp-plain'));choices.after(cl);
+      cl.after(back('← 앞으로',function(){go(2);}));
+    }
     if(step==='m'){
       var box=document.createElement('div');box.className='pp-edit';box.append(ed.view);scene.append(box);
-      text.textContent=say||'분홍색 부분만 남길게.\n몸통은 지우고 얼굴만 남기면\n더 선명하고 예쁜 도안이 나와!';
+      text.textContent=say||'분홍색 부분만 남길게.\n얼굴만 남기면 더 선명하고\n예쁜 도안이 나와!';
       var tools=document.createElement('div');tools.className='pp-tools';
       var add=btn('','칠하기',function(){ed.tool='add';mark();},'pp-plain'),del=btn('','지우기',function(){ed.tool='del';mark();},'pp-plain');
       var dots=[10,18,28].map(function(px,i){var b=btn('','',function(){ed.size=i;mark();},'pp-plain pp-dot');b.innerHTML='<i style="width:'+px+'px;height:'+px+'px"></i>';b.setAttribute('aria-label',['가는 붓','보통 붓','굵은 붓'][i]);return b;});
@@ -250,7 +263,8 @@ function packagePDF(images){
       var un=btn('','되돌리기',function(){if(ed.undo.length){ed.mx.putImageData(ed.undo.pop(),0,0);redraw();mark();}},'pp-plain');
       var mark=function(){add.setAttribute('aria-pressed',ed.tool==='add');del.setAttribute('aria-pressed',ed.tool==='del');wand.setAttribute('aria-pressed',ed.tool==='wand');dots.forEach(function(b,i){b.setAttribute('aria-pressed',ed.size===i);});un.disabled=!ed.undo.length;};
       [add,del,wand,un].forEach(function(b){b.style.width='100%';});
-      var br=document.createElement('div');br.className='pp-brush';var lab=document.createElement('span');lab.textContent='붓 굵기';br.append(lab,dots[0],dots[1],dots[2]);ed.mark=mark;tools.append(add,del,wand,un,br);wiz.querySelector('.pp-talk').after(tools);mark();
+      var br=document.createElement('div');br.className='pp-brush';var lab=document.createElement('span');lab.textContent='붓 굵기';br.append(lab,dots[0],dots[1],dots[2]);ed.mark=mark;tools.append(add,del,wand,un,br);
+      if(ed.cls){var body=btn('',ed.body?'얼굴만 남길래':'몸도 남길래',function(){ed.body=!ed.body;ed.undo.push(ed.mx.getImageData(0,0,ed.mask.width,ed.mask.height));setMask(ed.body?personMask(ed.cls):headMask(ed.cls));body.querySelector('span').textContent=ed.body?'얼굴만 남길래':'몸도 남길래';mark();},'pp-plain');body.style.gridColumn='1/-1';tools.append(body);}wiz.querySelector('.pp-talk').after(tools);mark();
       choices.append(btn('check','다 됐어!',finishCut));
       choices.after(back('← 앞으로',function(){go(2);}));
     }
@@ -278,20 +292,21 @@ function packagePDF(images){
       choices.append(btn('print','출력하기',askPrint),btn('down','PDF저장',doPdf));
       var more=btn('','더 또렷하게',function(){bump+=8;applyLevel();upd();},'pp-plain'),less=btn('','더 큼직하게',function(){bump-=8;applyLevel();upd();},'pp-plain');
       var upd=function(){var n=cells();more.disabled=n>=80;less.disabled=n<=16;zoom(false);};
-      wiz.querySelector('.pp-adj').replaceChildren(more,less,btn('',cutFile?'배경 다시 없애기':'배경 없애기',startCut,'pp-plain'));upd();
+      var tone=btn('',vivid?'원본 색으로':'색 산뜻하게',function(){vivid=!vivid;p.src=vivid?tune(p.raw,gains):p.raw;tone.querySelector('span').textContent=vivid?'원본 색으로':'색 산뜻하게';applyLevel();upd();},'pp-plain');
+      wiz.querySelector('.pp-adj').replaceChildren(more,less,btn('',cutFile?'배경 다시 없애기':'배경 없애기',startCut,'pp-plain'),tone);upd();
       var links=document.createElement('div');links.className='pp-links';
       links.append(btn('','↻ 처음부터 다시 만들기',function(){go(1);},'pp-plain'));
       choices.after(links);
     }
     var box2=wiz.querySelector('.pp-box');box2.classList.remove('pp-pop');void wiz.offsetWidth;box2.classList.add('pp-pop');
-    if(step===5||step==='m')window.scrollTo({top:0,behavior:'smooth'});
+    if(step===5||step==='m'||step==='c')window.scrollTo({top:0,behavior:'smooth'});
   }
 
   /* ---------- 그림 받기 ---------- */
   function take(f){
     if(busy||!f)return;
     if(!/^image\//.test(f.type)){go(1,'앗, 이건 그림 파일이 아닌 것 같아.\nJPG나 PNG로 다시 골라 줄래?',true);return;}
-    file=f;cutFile=null;bump=0;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);go(2);
+    file=f;cutFile=null;bump=0;gains=null;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);go(2);
   }
   pick.onchange=function(){take(pick.files[0]);pick.value='';};
   document.ondrop=function(e){e.preventDefault();document.body.classList.remove('drag');take(e.dataTransfer.files[0]);};
@@ -306,9 +321,42 @@ function packagePDF(images){
   async function feed(f){
     if(!/^image\/(jpeg|png|webp|gif|bmp|avif)$/i.test(f.type))throw Error('open');
     var u=URL.createObjectURL(f);
-    try{p={title:f.name.replace(/\.[^.]+$/,'').slice(0,28),white:true,crop:[0,0,1,1],exact:null,src:await decode(u)};}
+    var raw;
+    try{raw=await decode(u);}
     finally{URL.revokeObjectURL(u);}
+    if(!gains){if(f===file)gains=cast(raw);else{var u2=URL.createObjectURL(file);try{gains=cast(await decode(u2));}finally{URL.revokeObjectURL(u2);}}}
+    p={title:f.name.replace(/\.[^.]+$/,'').slice(0,28),white:true,crop:[0,0,1,1],exact:null,raw:raw,src:vivid?tune(raw,gains):raw};
     applyLevel();
+  }
+
+  /* ---------- 색감 자동 보정 ----------
+     실내 조명의 노란 기운을 빼고(화이트밸런스), 밝기 범위를 넓히고, 채도를 살짝 올린다.
+     조명 색은 배경을 지우기 전의 원래 사진 전체에서 잰다. */
+  function cast(src){
+    var k=Math.min(1,256/Math.max(src.width,src.height)),c=cvs(Math.max(1,Math.round(src.width*k)),Math.max(1,Math.round(src.height*k))),x=c.getContext('2d',{willReadFrequently:true});
+    x.drawImage(src,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height).data,all=[0,0,0],n=0,px=[];
+    for(var i=0;i<d.length;i+=4){if(d[i+3]<128)continue;all[0]+=d[i];all[1]+=d[i+1];all[2]+=d[i+2];n++;if(Math.max(d[i],d[i+1],d[i+2])<254)px.push([d[i],d[i+1],d[i+2],d[i]+d[i+1]+d[i+2]]);}
+    if(n<50||px.length<50)return [1,1,1];
+    px.sort(function(a,b){return b[3]-a[3];});
+    var top=px.slice(0,Math.max(10,Math.round(px.length*.03))),wp=[0,0,0];
+    top.forEach(function(q){wp[0]+=q[0];wp[1]+=q[1];wp[2]+=q[2];});
+    var norm=function(v){var m=(v[0]+v[1]+v[2])/3||1;return v.map(function(t){return t/m;});};
+    var a=norm(wp),b=norm(all),g=[0,1,2].map(function(j){var il=.7*a[j]+.3*b[j];return Math.max(.8,Math.min(1.3,1+(1/il-1)*.9));});
+    var y=.299*g[0]+.587*g[1]+.114*g[2];return g.map(function(t){return t/y;});
+  }
+  function tune(src,g){
+    var c=cvs(src.width,src.height),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0);
+    var im=x.getImageData(0,0,c.width,c.height),d=im.data,h=new Uint32Array(256),tot=0,i,lo=0,hi=255,acc=0;
+    for(i=0;i<d.length;i+=4){if(d[i+3]<128)continue;h[Math.min(255,(.299*d[i]*g[0]+.587*d[i+1]*g[1]+.114*d[i+2]*g[2])|0)]++;tot++;}
+    if(!tot)return src;
+    for(i=0;i<256;i++){acc+=h[i];if(acc>tot*.005){lo=i;break;}}
+    for(acc=0,i=255;i>=0;i--){acc+=h[i];if(acc>tot*.02){hi=i;break;}}
+    lo=Math.min(lo,40);hi=Math.max(hi,200);var s=255/Math.max(1,hi-lo);
+    for(i=0;i<d.length;i+=4){
+      var r=(d[i]*g[0]-lo)*s,gg=(d[i+1]*g[1]-lo)*s,b=(d[i+2]*g[2]-lo)*s,yy=.299*r+.587*gg+.114*b;
+      d[i]=yy+(r-yy)*1.1;d[i+1]=yy+(gg-yy)*1.1;d[i+2]=yy+(b-yy)*1.1;
+    }
+    x.putImageData(im,0,0);return c;
   }
   function progress(ms){
     return new Promise(function(ok){var cellsEl=wiz.querySelectorAll('.pp-prog i'),i=0,t=setInterval(function(){if(i<cellsEl.length)cellsEl[i++].className='on';else{clearInterval(t);ok();}},ms/10);});
@@ -318,26 +366,99 @@ function packagePDF(images){
     try{await Promise.all([feed(cutFile||file),progress(1200)]);busy=false;go(5);}
     catch(err){busy=false;go(1,'앗, 이 그림은 열 수가 없어.\n다른 그림으로 해 볼까?',true);}
   }
+  /* 배경 없애기: ① 사진 전체에서 얼굴 찾기 → ② 얼굴 위주로 자르기(네모 조정) → ③ 자른 사진에서 얼굴·머리만 남기기 → ④ 손으로 고치기 */
+  var cr=null;
   async function startCut(){
     if(busy)return;
-    setBusy(true,'배경을 지우는 중…\n처음엔 조금 걸릴 수 있어!');
-    var photo,keep=null,kind='none';
-    try{photo=await toCanvas(file);}
+    setBusy(true,'얼굴을 찾는 중…\n처음엔 조금 걸릴 수 있어!');
+    var photo;
+    try{photo=await toCanvas(file,1024);}
     catch(err){setBusy(false);go(1,'앗, 이 그림은 열 수가 없어.\n다른 그림으로 해 볼까?',true);return;}
-    var k=Math.min(1,512/Math.max(photo.width,photo.height)),w=Math.max(1,Math.round(photo.width*k)),h=Math.max(1,Math.round(photo.height*k));
+    var cm=null,fb=null;
+    try{cm=await classes(photo,512);fb=faceBox(cm);}catch(err){}
+    var people=cm&&cm.a.some(function(v){return v;});
+    if(!people){setBusy(false);await cutFace(null,photo);return;}       /* 사람이 없으면 예전처럼 바탕만 지우기 */
+    var W=cm.w,H=cm.h,box;
+    if(fb){var fw=fb[2]-fb[0]+1,fh=fb[3]-fb[1]+1,side=Math.max(fw,fh)*1.8;box=[(fb[0]+fb[2])/2/W,((fb[1]+fb[3])/2-fh*.1)/H,side/W,side*1.1/H];}
+    else box=[.5,.4,.6*Math.min(1,H/W),.6*1.15*Math.min(1,W/H)];
+    var view=document.createElement('canvas');view.width=photo.width;view.height=photo.height;
+    cr={photo:photo,view:view,box:fitBox(box),drag:null};
+    view.onpointerdown=function(e){if(!e.isPrimary)return;view.setPointerCapture(e.pointerId);cr.drag=[e.clientX,e.clientY];};
+    view.onpointermove=function(e){if(!cr.drag||!e.isPrimary)return;var b=view.getBoundingClientRect();cr.box[0]+=(e.clientX-cr.drag[0])/b.width;cr.box[1]+=(e.clientY-cr.drag[1])/b.height;cr.drag=[e.clientX,e.clientY];cr.box=fitBox(cr.box);drawCrop();};
+    view.onlostpointercapture=function(){cr.drag=null;};
+    ['touchstart','touchmove'].forEach(function(t){view.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+    drawCrop();setBusy(false);
+    go('c',fb?'':'얼굴을 못 찾았어.\n네모를 끌어서 얼굴에 맞춰 줘!');
+  }
+  function fitBox(b){                                    /* [가운데x, 가운데y, 너비, 높이] (0~1) */
+    var w=Math.min(1,b[2]),h=Math.min(1,b[3]);
+    return [Math.max(w/2,Math.min(1-w/2,b[0])),Math.max(h/2,Math.min(1-h/2,b[1])),w,h];
+  }
+  function sizeBox(k){var b=cr.box,r=b[3]/b[2],w=Math.max(.12,b[2]*k);if(w*r>1)w=1/r;cr.box=fitBox([b[0],b[1],w,w*r]);drawCrop();}
+  function drawCrop(){
+    var v=cr.view.getContext('2d'),W=cr.view.width,H=cr.view.height,b=cr.box,x=(b[0]-b[2]/2)*W,y=(b[1]-b[3]/2)*H,w=b[2]*W,h=b[3]*H,l=Math.max(3,W/160);
+    v.drawImage(cr.photo,0,0);v.fillStyle='rgba(40,20,70,.55)';v.fillRect(0,0,W,H);
+    v.drawImage(cr.photo,x,y,w,h,x,y,w,h);
+    v.lineWidth=l;v.strokeStyle='#fff';v.strokeRect(x,y,w,h);v.setLineDash([l*3,l*2]);v.strokeStyle=PINK;v.strokeRect(x,y,w,h);v.setLineDash([]);
+  }
+  /* 자르고 나서 얼굴·머리만 남기기 */
+  async function cutFace(box,whole){
+    if(busy)return;
+    setBusy(true,'배경을 지우는 중…');
+    var photo,keep=null,kind='none',cm=null;
+    try{
+      if(whole)photo=whole;
+      else if(!box)photo=cr.photo;
+      else{                                              /* 원본에서 다시 잘라서 얼굴을 선명하게 */
+        var bmp=await createImageBitmap(file),sw=box[2]*bmp.width,sh=box[3]*bmp.height,k=Math.min(1,1024/Math.max(sw,sh));
+        photo=document.createElement('canvas');photo.width=Math.max(1,Math.round(sw*k));photo.height=Math.max(1,Math.round(sh*k));
+        photo.getContext('2d').drawImage(bmp,(box[0]-box[2]/2)*bmp.width,(box[1]-box[3]/2)*bmp.height,sw,sh,0,0,photo.width,photo.height);
+      }
+    }catch(err){setBusy(false);go(1,'앗, 이 그림은 열 수가 없어.\n다른 그림으로 해 볼까?',true);return;}
+    var k2=Math.min(1,512/Math.max(photo.width,photo.height)),w=Math.max(1,Math.round(photo.width*k2)),h=Math.max(1,Math.round(photo.height*k2));
     var sc=document.createElement('canvas');sc.width=w;sc.height=h;var sx=sc.getContext('2d',{willReadFrequently:true});
     sx.drawImage(photo,0,0,w,h);var px=sx.getImageData(0,0,w,h).data;
-    try{                                        /* 1) 사람이 있으면 사람만 */
-      var auto=await findPerson(photo);sx.clearRect(0,0,w,h);sx.drawImage(auto,0,0,w,h);
-      var d=sx.getImageData(0,0,w,h).data,a=new Uint8Array(w*h),hit=0;
-      for(var i=0;i<a.length;i++){var v=(d[i*4+3]===255?d[i*4]:d[i*4+3])/255;if(v>.55){a[i]=1;hit++;}}
-      if(hit>=a.length*.02){keep=tidy(a,w,h,Math.max(1,Math.round(Math.max(w,h)*.004)));kind='person';}
-    }catch(err){}
-    if(!keep){keep=plainBg(px,w,h);if(keep)kind='plain';}   /* 2) 사람이 없으면 한 가지 색 바탕 지우기 */
-    if(!keep){keep=new Uint8Array(w*h);keep.fill(1);}       /* 3) 그래도 안 되면 전부 남겨 두고 직접 지우기 */
+    if(!whole){
+      try{cm=await classes(sc,512);
+        var hk=box?headMask(cm):personMask(cm),hit=0;for(var i=0;i<hk.length;i++)hit+=hk[i];
+        if(hit>=hk.length*.02){keep=hk;kind='person';}else cm=null;
+      }catch(err){cm=null;}
+    }
+    if(!keep){keep=plainBg(px,w,h);if(keep)kind='plain';}
+    if(!keep){keep=new Uint8Array(w*h);keep.fill(1);}
     isPhoto=kind!=='plain';
-    openEditor(photo,keep,px,w,h);setBusy(false);
+    openEditor(photo,keep,px,w,h);if(cm){ed.cls=cm;ed.body=!box;}
+    setBusy(false);
     go('m',kind==='person'?'':kind==='plain'?'바탕을 지워 봤어.\n더 칠하거나 지워서 고쳐 줘!':'자동으로는 못 지웠어.\n\'색 지우기\'로 바탕을 콕 눌러 줘!');
+  }
+  /* 모델 결과(0 배경 · 1 머리카락 · 2 몸 피부 · 3 얼굴 피부 · 4 옷 · 5 장신구)로 남길 곳 만들기 */
+  function biggest(a,w,h,want){
+    var lab=new Int32Array(a.length),best=0,bestN=0,n=0,st=[];
+    for(var i=0;i<a.length;i++)if(want(a[i])&&!lab[i]){n++;var cnt=0;st.push(i);lab[i]=n;
+      while(st.length){var q=st.pop(),qx=q%w;cnt++;
+        [qx?q-1:-1,qx<w-1?q+1:-1,q>=w?q-w:-1,q+w<a.length?q+w:-1].forEach(function(j){if(j>=0&&!lab[j]&&want(a[j])){lab[j]=n;st.push(j);}});}
+      if(cnt>bestN){bestN=cnt;best=n;}}
+    return {lab:lab,id:best,n:bestN};
+  }
+  function faceBox(cm){
+    var f=biggest(cm.a,cm.w,cm.h,function(v){return v===3;});
+    if(f.n<cm.a.length*.002)return null;
+    var x0=cm.w,y0=cm.h,x1=0,y1=0;
+    for(var i=0;i<f.lab.length;i++)if(f.lab[i]===f.id){var x=i%cm.w,y=(i-x)/cm.w;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+    return [x0,y0,x1,y1];
+  }
+  function headMask(cm){
+    var w=cm.w,h=cm.h,a=cm.a,k=new Uint8Array(a.length),fb=faceBox(cm),i;
+    if(!fb)return personMask(cm);
+    var fw=fb[2]-fb[0]+1,fh=fb[3]-fb[1]+1,ax=fb[0]-fw*.5,bx=fb[2]+fw*.5,ay=fb[1]-fh*.8,by=fb[3]+fh*.3;
+    for(i=0;i<a.length;i++){var v=a[i],x=i%w,y=(i-x)/w;if(v===1||v===3||(v===5&&x>=ax&&x<=bx&&y>=ay&&y<=by))k[i]=1;}
+    return tidy(k,w,h,1);
+  }
+  function personMask(cm){var k=new Uint8Array(cm.a.length);for(var i=0;i<k.length;i++)k[i]=cm.a[i]?1:0;return tidy(k,cm.w,cm.h,1);}
+  function setMask(keep){
+    var w=ed.mask.width,h=ed.mask.height,id=ed.mx.createImageData(w,h),d=id.data;
+    for(var i=0;i<keep.length;i++){d[i*4]=255;d[i*4+1]=89;d[i*4+2]=132;d[i*4+3]=keep[i]?255:0;}
+    ed.mx.putImageData(id,0,0);redraw();
   }
   /* 가장자리를 살짝 깎고, 떨어져 있는 작은 조각을 버린다 */
   function tidy(a,w,h,r){
@@ -368,30 +489,24 @@ function packagePDF(images){
     return gone<keep.length*.05||gone>keep.length*.97?null:keep;
   }
 
-  /* ---------- 사진에서 사람 찾기 (처음 누를 때만 내려받음) ---------- */
-  async function toCanvas(f){
-    var bmp=await createImageBitmap(f),k=Math.min(1,1024/Math.max(bmp.width,bmp.height));
+  /* ---------- 사진에서 얼굴·머리 나누기 (처음 누를 때만 내려받음) ---------- */
+  async function toCanvas(f,max){
+    var bmp=await createImageBitmap(f),k=Math.min(1,max/Math.max(bmp.width,bmp.height));
     var c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));
     c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c;
   }
   function loadSeg(){
-    if(!seg)seg=new Promise(function(ok,no){
-      if(window.SelfieSegmentation)return ok();
-      var s=document.createElement('script');s.src=MP+'selfie_segmentation.js';s.crossOrigin='anonymous';s.onload=ok;s.onerror=function(){no(Error('load'));};document.head.appendChild(s);
-    }).then(function(){
-      var ss=new SelfieSegmentation({locateFile:function(f){return MP+f;}});
-      ss.setOptions({modelSelection:0});
-      return ss.initialize().then(function(){return ss;});
-    }).catch(function(e){seg=null;throw e;});
+    if(!seg)seg=(async function(){
+      var V=await import(TV+'vision_bundle.mjs'),fs=await V.FilesetResolver.forVisionTasks(TV+'wasm');
+      return V.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false});
+    })().catch(function(e){seg=null;throw e;});
     return seg;
   }
-  async function findPerson(c){
-    var ss=await loadSeg();
-    return await new Promise(function(ok,no){
-      var t=setTimeout(function(){no(Error('timeout'));},30000);
-      ss.onResults(function(r){clearTimeout(t);ok(r.segmentationMask);});
-      ss.send({image:c}).catch(function(e){clearTimeout(t);no(e);});
-    });
+  async function classes(c,max){
+    var s=await loadSeg(),src=c;
+    if(Math.max(c.width,c.height)>max){var k=max/Math.max(c.width,c.height);src=document.createElement('canvas');src.width=Math.round(c.width*k);src.height=Math.round(c.height*k);src.getContext('2d').drawImage(c,0,0,src.width,src.height);}
+    var r=s.segment(src),m=r.categoryMask,out={w:m.width,h:m.height,a:m.getAsUint8Array().slice()};
+    m.close();return out;
   }
 
   /* ---------- 남길 곳 칠하기 (자동으로 찾은 곳을 손으로 고침) ---------- */

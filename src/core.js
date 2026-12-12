@@ -44,7 +44,7 @@ function convert(r){
  for(let v=start;v<f-start;v++)for(let u=start;u<f-start;u++){let t=((j*f+v)*c.width+i*f+u)*4;if(data[t+3]>96)pixels.push([data[t],data[t+1],data[t+2]])}
  if(pixels.length<(r.exact?20:7)){samples.push(null);continue}
  let val=[0,1,2].map(a=>{let ns=pixels.map(t=>t[a]);return r.exact?ns.sort((a,b)=>a-b)[Math.floor(ns.length*.72)]:Math.round(ns.reduce((x,y)=>x+y,0)/ns.length)})
- samples.push(r.white&&Math.min(...val)>241?null:val)
+ samples.push(r.white&&Math.min(...val)>228&&Math.max(...val)-Math.min(...val)<24?null:val)
  }
  Object.assign(r,quant(samples,r.count));r.touched=false;r.base=null
 }
