@@ -21,7 +21,7 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 .pp-on header{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 12px 0 14px;position:relative;z-index:5}
 .pp-on .brand{display:block;width:38%}
 .pp-on .brand img{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 0 rgba(75,46,131,.3)) drop-shadow(0 0 5px rgba(255,255,255,.6))}
-.pp-on .pp-pill{display:flex;align-items:center;gap:5px;margin:6px 4px 0 0;border:0;border-radius:0;font:400 14px/1 var(--ft);color:var(--ink);background:#fff6dc;padding:5px 10px 5px 6px;white-space:nowrap;cursor:pointer;box-shadow:-3px 0 0 #7b5bd6,3px 0 0 #7b5bd6,0 -3px 0 #7b5bd6,0 3px 0 #7b5bd6}
+.pp-on .pp-pill{display:flex;align-items:center;gap:5px;margin:-6px -4px 0 0;border:0;border-radius:0;font:400 14px/1 var(--ft);color:var(--ink);background:#fff6dc;padding:5px 10px 5px 6px;white-space:nowrap;cursor:pointer;box-shadow:-3px 0 0 #7b5bd6,3px 0 0 #7b5bd6,0 -3px 0 #7b5bd6,0 3px 0 #7b5bd6}
 .pp-pill img{width:26px;height:26px}
 .pp-info{position:absolute;right:14px;top:58px;width:min(78%,300px);margin:0;padding:12px 12px 10px;background:#fff;font:400 13px/1.7 var(--fb);color:var(--ink);text-align:left;word-break:keep-all;box-shadow:inset 0 0 0 3px var(--vl),-3px 0 0 #7b5bd6,3px 0 0 #7b5bd6,0 -3px 0 #7b5bd6,0 3px 0 #7b5bd6}
 .pp-info b{display:block;font-weight:700}
@@ -120,7 +120,7 @@ body.pp-on{max-width:520px;min-height:100vh;margin:0 auto;padding-bottom:26px;ba
 @media(prefers-reduced-motion:reduce){.pp-hop,.pp-pop,.pp-down{animation:none}}
 }
 </style></head><body class="pp-on">
-<header><div class="brand"><img src="__PP_IMG_BASE__logo.webp" alt="픽셀아트 만들기!"></div><button type="button" class="pp-pill" aria-expanded="false"></button><p class="pp-info" hidden><b>· 그림은 내 기기 안에서만 바뀌어요.</b><b>· 같은 도안은 다시 뽑아도 무료예요.</b><b>· 10장 3,000원 이용권은 준비 중이에요.</b></p></header>
+<header><div class="brand"><img src="__PP_IMG_BASE__logo.webp" alt="픽셀아트 만들기!"></div><button type="button" class="pp-pill" aria-expanded="false"></button><p class="pp-info" hidden><b>· 그림은 내 기기 안에서만 바뀌어요.</b><b>· 같은 도안은 다시 뽑아도 무료예요.</b><b>· 5장 3,000원 이용권은 준비 중이에요.</b></p></header>
 <main class="pp-wiz"><div class="pp-scene"></div><div class="pp-talk"><span class="pp-name"><i></i>뭉치<i></i></span><div class="pp-box"><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-sp"></span><span class="pp-text" role="status"></span></div></div><div class="pp-card pp-done"><canvas id="pvDone" aria-label="다 칠한 완성 그림"></canvas></div><div class="pp-adj"></div><p class="pp-down">▼ 아래로 내리면 숫자 도안이 있어요 ▼</p><div class="pp-card"><div class="pp-pv"><canvas id="pv" aria-label="완성된 도안 미리보기"></canvas></div><button type="button" class="pp-zoom" aria-label="크게 보기"><img src="__PP_IMG_BASE__i-zoom.webp" alt=""></button></div><div class="pp-choices"></div><input type="file" id="pick" accept="image/*" hidden></main>
 <section class="partner" aria-label="쿠팡 파트너스 광고"><div id="adbox"></div><p>광고 · 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
 <p class="pp-copy">© 2026 픽셀아트 만들기</p>
@@ -234,7 +234,7 @@ function packagePDF(images){
     wiz.querySelectorAll('.pp-back,.pp-tools,.pp-prog,.pp-links').forEach(function(x){x.remove();});
     if(step===1){
       scene.innerHTML=cat(sad?'sorry':'hello');
-      text.textContent=say||'안녕! 나는 뭉치야.\n그림이나 사진을 골라 줘!\n숫자 색칠 도안으로 바꿔 줄게.';
+      text.textContent=say||'안녕! 픽셀아트 찾고 있니?\n직접 그린 그림이나\n간단한 사진을 넣어줘!\n픽셀아트 도안으로 변경해줄게!';
       choices.append(btn('pic','그림 고르기',function(){pick.click();}));
     }
     if(step===2){
